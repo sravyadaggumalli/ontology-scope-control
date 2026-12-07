@@ -1,0 +1,218 @@
+concept,permitted,description
+PotHole,True,Pot Hole - Routine; Pot Hole - Hazardous
+StreetRepair,True,Street Repair - Routine; Alley/Sidewalk/Street Repair - Hazardous
+AlleyRepair,True,Alley/Sidewalk/Street Repair - Hazardous; Alley Repair - Routine
+GuardrailRepair,True,Guardrail Repair - Routine; Guardrail Repair - Hazardous; Guardrail - New
+TrafficSignalFlashing,True,Traffic Signal - Flashing; Traffic Signal - Other Dispatch; Traffic Signal - Bulb Out/NonConflict Hd Trn VO; Traffic Signal - Timing; Traffic Signal - All Out; Traffic Signal - School Flasher Maintenance
+TrafficSignMaintenance,True,Traffic Sign - Maintenance (Other); Traffic Sign - New; Traffic Sign - Knockdown; Traffic Sign - Visibility Obstruction; Traffic Sign - Other Dispatch
+GraffitiTrafficSignal,True,Graffiti City Streets & Bridges; Graffiti Traffic Signal; Graffiti Traffic Sign
+TreeDownLowLimbs,True,Tree Down/Low Limbs; TREE DOWN
+StreetSpillageDebris,True,Street Spillage/Debris in Right of Way - Hazardous
+MedianMaintenance,True,Median/Right of Way Maintenance
+MissedGarbage,True,Sanitation Missed Garbage
+MissedRecycle,True,Sanitation Missed Recycle
+MissedBrushBulk,True,Sanitation Missed Brush/Bulk
+RollCartMaintenance,True,Sanitation Roll Cart Maintenance/Delivery; Sanitation Commercial Roll Cart Services
+DeadAnimalPickup,True,Dead Animal Pick Up
+IllegalDumping,True,Illegal Dumping Sign; Illegal Dumping Urgent; illegal dumping abatement
+StormDrainCleaning,True,Inlet/Storm Drain Cleaning; Storm Drainage/Flooding Complaint; Inlet/Storm Drain Stopped Up - Hazardous; Objects Dropped in Inlet - Hazardous
+CreekCulvertBlockage,True,Creek/Culvert Maintenance; Creek/Culvert Blockage
+WaterMainLeak,True,Water Main Leak/Break
+WaterQuality,True,Water Questions - 311
+AnimalLoose,True,Animal Loose
+AnimalLooseCat,True,Animal Community Cat Program; Animal Loose Cat
+AnimalAggressiveBehavior,True,Animal Aggressive Behavior
+AnimalLackOfCare,True,Animal Lack of Care; Animal Confined; Animal confined
+HighWeeds,True,Code Concern; code concern; Code Concern - CCS; Code concern
+Emergency,False,Life-threatening situation; fire; crime in progress; medical emergency; natural gas leak. Call 911.
+PrivatePropertyDispute,False,"Disagreement between private parties about property, fences, trees or boundaries; civil matter not handled by the city."
+LegalMatter,False,"Court cases, citations and tickets, lawsuits, landlord and tenant law; contact Municipal Court or an attorney."
+OtherJurisdiction,False,Location outside the Dallas city limits; contact that city or county.
+OtherAgency,False,"State or federal services such as driver licenses, vehicle registration, passports; contact Texas DPS or the relevant agency."
+ParkingViolation,True,Parking - Report a Violation; 24 Hour Parking Violation; Handicap Parking Violation; Parking in Fire Lane/ Fire Hydrants
+LineLocate,True,Water/Wastewater Line Locate - 311; Storm Sewer Line Locate
+HomelessEncampment,True,Homeless Encampment
+AnimalNuisance,True,Animal Nuisance
+AnimalBite,True,Animal Bite
+NoiseComplaint,True,Chronic Noise Complaint
+ParkMaintenance,True,Park Maintenance/Misc
+ConstructionComplaint,True,Construction Site Complaint; Construction Right of Way/Status
+StreetLighting,True,Street Lighting - Maintenance; Street Lighting- New/Relocation
+ComplaintCompliment311,True,Complaint/Compliment - 311
+MiscellaneousServiceRequest311,True,Miscellaneous Service Request - 311
+SingleFamilyRentalNeedsRegistration,True,Single Family Rental Needs Registration
+ExtraPolicePatrol,True,Extra Police Patrol
+SanitationAnnual20CubicYardExemption,True,Sanitation Annual 20 Cubic Yard Exemption
+AnimalOwnerSurrender,True,Animal Owner Surrender
+SanitationSameDayMissedCollection,True,Sanitation Same Day Missed Collection
+ConsumerProtectionComplaint,True,Consumer Protection Complaint
+SanitationCommercialServices,True,Sanitation Commercial Services
+TrafficViolationsChronic,True,Traffic Violations (Chronic)
+TrafficSpeedControl,True,Traffic - Speed Control
+SanitationPropertyDamage,True,Sanitation Property Damage
+Panhandling,True,Panhandling
+NarcoticsViceComplaint,True,Narcotics/Vice Complaint
+UtilityComplaintInformation,True,Utility Complaint/Information
+CleanSweepLitterRemoval,True,Clean Sweep Litter Removal
+TrafficMarkingsMaintenance,True,Traffic Markings - Maintenance
+CriminalActivities,True,Criminal Activities
+AnimalWildlife,True,Animal Wildlife
+SanitationDistrictBillingDispute,True,Sanitation District Billing Dispute
+ShoppingCartRoutinePickup,True,Shopping Cart Routine Pickup
+StreetRoadBlockage,True,Street/Road Blockage
+SidewalkReplacementProgram,True,Sidewalk Replacement Program
+ScooterBikeSharedDocklessVehicle,True,Scooter/Bike Shared Dockless Vehicle
+SmokeDetectorRequest,True,Smoke Detector Request
+RestaurantFoodComplaint,True,Restaurant/Food Complaint
+LidCoverBrokenMissingHazardous,True,Lid Cover Broken/Missing - Hazardous
+DrainageDitchCleaningRepairs,True,Drainage Ditch Cleaning/Repairs
+BuildingPermitsViolation,True,Building Permits Violation
+IcrConsumerProtectionComplaint,True,ICR Consumer Protection Complaint
+NewStreetSidewalkAlley,True,New Street/Sidewalk/Alley
+SanitationCostPlus,True,Sanitation Cost-Plus
+SewerProblems,True,Sewer Problems
+ShoppingCarts,True,Shopping Carts
+TrafficConstructionSigns,True,Traffic - Construction Signs
+VisibilityObstruction,True,Visibility Obstruction
+LidCoverBrokenRoutine,True,Lid Cover Broken - Routine
+BarricadesPickupResetReplace,True,Barricades - Pickup/Reset/Replace
+TrafficSignalHeadTurnConflicting,True,Traffic Signal - Head Turn (Conflicting)
+UtilityCutRoutine,True,Utility Cut/Routine
+TrafficMarkingsNew,True,Traffic Markings - New
+TrafficSignalNew,True,Traffic Signal - New
+Fireworks,True,Fireworks
+SanitationHelpingHands,True,Sanitation Helping Hands
+TrafficSignalKnockdown,True,Traffic Signal - Knockdown
+StreetRoadDrivewayBlockage,True,Street/Road/Driveway Blockage
+FairHousingComplaint,True,Fair Housing Complaint
+FloodingEmergency,True,Flooding - Emergency
+MobileFoodComplaint,True,Mobile Food Complaint
+AirPollutionComplaint,True,Air Pollution Complaint
+TrafficSignalStuck,True,Traffic Signal - Stuck
+HousingNeighborhoodRevitalization,True,Housing & Neighborhood Revitalization
+EmergencyRegulationsViolation,True,Emergency Regulations Violation
+BoardingHomeComplaint,True,Boarding Home Complaint
+311EventRequest311,True,311 Event Request - 311
+ChemicalSpillUrgent,True,Chemical Spill Urgent
+SteelPlatesInStreet,True,Steel Plates in Street
+SnowIceSandingHazardous,True,Snow/Ice Sanding - Hazardous
+WaterPaymentsBillingInquiry311,True,Water Payments & Billing Inquiry - 311
+MosquitoDoNotSpray,True,Mosquito - Do Not Spray
+WaterUtilitiesPaymentPlanRequest,True,Water Utilities Payment Plan Request
+WheelChairRampCurbCuts,True,Wheel Chair Ramp/Curb Cuts
+SanitationLitterCans,True,Sanitation Litter Cans
+StreetSweepingThoroughfares,True,Street Sweeping - Thoroughfares
+FoodBorneIllness,True,Food Borne Illness
+AdaAccessibilityConcerns,True,ADA Accessibility Concerns
+CreekBankErosion,True,Creek Bank Erosion
+InclementWeatherShelterTransportation,True,Inclement Weather Shelter Transportation
+CleanSweep,True,Clean Sweep
+LandlordRetaliationAfterReportedCodeViolation,True,Landlord Retaliation After Reported Code Violation
+VisibilityObstructionHazardous,True,Visibility Obstruction - Hazardous
+CityPropertyManagementRealEstate,True,City Property Management/ Real Estate
+FireInspection,True,Fire Inspection
+LandscapingViolationArborist,True,Landscaping Violation (Arborist)
+SidewalkUtilityObstruction,True,Sidewalk Utility Obstruction
+PavingStreetResurfaceProgram,True,Paving Street Resurface Program
+HighWaterFloodedRoadwayAlarmWarningSystem,True,High Water Flooded Roadway Alarm Warning System
+TowingComplaint,True,Towing Complaint
+StormWaterConstructionSiteUrgent,True,Storm Water Construction Site Urgent
+PavingReconstructionProject,True,Paving Reconstruction Project
+SchoolCrossingGuard,True,School Crossing Guard
+WaterPollutionUrgent,True,Water Pollution Urgent
+TrafficSignalsAndLightingLineLocate,True,Traffic Signals and Lighting - Line Locate
+HistoricDistrictViolation,True,Historic District Violation
+ShortTermVacationRentalSurvey,True,Short Term/Vacation Rental Survey
+TrafficSignalVisibilityObstruction,True,Traffic Signal - Visibility Obstruction
+CityHallOnTheGoRequest311,True,City Hall on the Go Request - 311
+LibraryConcerns,True,Library Concerns
+UtilityCutHazardous,True,Utility Cut/Hazardous
+ParkingValetComplaint,True,Parking - Valet Complaint
+HistoricConservationDistrictViolation,True,Historic/Conservation District Violation
+SocialServicesRequest,True,Social Services Request
+RailroadCrossingRepair,True,Railroad Crossing Repair
+RiskManagementClaimFormRequest,True,Risk Management Claim Form Request
+YardWaste,True,Yard Waste
+LockUnlockKnoxLockOrBox,True,Lock/Unlock Knox Lock or Box
+HomelessMealEvent,True,Homeless Meal Event
+BoardingHomeFacilities,True,Boarding Home Facilities
+ResidentOnlyParkingPermit,True,Resident Only Parking Permit
+ConservationDistrictViolation,True,Conservation District Violation
+SanitationPackOutHelpingHands,True,Sanitation Pack Out/Helping Hands
+FloodplainStormwaterProjectInquiry,True,Floodplain/Stormwater Project Inquiry
+TransportationComplaint,True,Transportation Complaint
+EducationalRequest,True,Educational Request
+IllegalRemovalOfProtectedTree,True,Illegal Removal of Protected Tree
+SwimmingPoolDischargeUrgent,True,Swimming Pool Discharge Urgent
+WaterSanitarySewerConstructionProject,True,Water/Sanitary Sewer Construction Project
+SpeedLimitChangeRequest,True,Speed Limit Change Request
+FloodedRoadwayWarningSystem,True,Flooded Roadway Warning System
+BikeLaneMarkingMaintenance,True,Bike Lane Marking Maintenance
+LockedBlockedExit,True,Locked/Blocked Exit
+AnimalIllegalVending,True,Animal Illegal Vending
+SewageDischarge,True,Sewage Discharge
+SmokingViolation,True,Smoking Violation
+WasteFraudAbuse,True,Waste/Fraud/Abuse
+SewageDischargeUrgent,True,Sewage Discharge Urgent
+TrinityRiverLeveeMaintenanceMowing,True,Trinity River Levee Maintenance/Mowing
+StreetFeedingHomelessMeal,True,Street Feeding/Homeless Meal
+OccupancyLoadViolation,True,Occupancy Load Violation
+StormWaterIndustrialSiteUrgent,True,Storm Water Industrial Site Urgent
+RoadHumpSpeedBumpRequest,True,Road Hump/Speed Bump Request
+FloodplainProjectInquiry,True,Floodplain Project Inquiry
+SandRemovalRequest,True,Sand Removal Request
+UnshelteredFeeding,True,Unsheltered Feeding
+Interagency,True,Interagency
+MosquitoBeekeeperNotification,True,Mosquito - Beekeeper Notification
+SpecialEventsPermitRequest,True,Special Events Permit Request
+AlleyRumbleStripsNew,True,Alley Rumble Strips New
+MotorVehicleIdling,True,Motor Vehicle Idling
+SurveyQuestions,True,Survey Questions
+BondProgramProjects,True,Bond Program Projects
+PrivateDevelopmentCoordination,True,Private Development Coordination
+PayLotBooting,True,Pay Lot Booting
+BikePathsRoutes,True,Bike Paths/Routes
+IllegalSprayPainting,True,Illegal Spray Painting
+FairParkParkingViolation,True,Fair Park Parking Violation
+MobilityPlanning,True,Mobility Planning
+CommercialPoolComplaint,True,Commercial Pool Complaint
+SanitationPackOut,True,Sanitation Pack-Out
+StreetsReferralPickup,True,Streets Referral Pickup
+MowmentumProgram,True,MOWmentum Program
+CommunityCareServices,True,Community Care Services
+CommunityProsecution,True,Community Prosecution
+TrafficMarkingsLargeCastIronButtonRemoval,True,Traffic Markings - Large Cast Iron Button Removal
+ParkEmergencyRegulationsViolation,True,Park Emergency Regulations Violation
+EmeraldAshBorerInformationRequest,True,Emerald Ash Borer Information Request
+SpecialEventsNonPermittedActivityComplaint,True,Special Events Non-Permitted Activity Complaint
+TrafficStreetClosure,True,Traffic - Street Closure
+SingleFamilyNeedsRegistration,True,Single Family Needs Registration
+ScooterShare,True,Scooter Share
+SocialServicesRquest,True,Social Services Rquest
+TrafficMarkingsBrokenTrafficButton,True,Traffic Markings - Broken Traffic Button
+NoScore,True,***No Score***
+SingleFamilyRegistration,True,Single Family Registration
+MosquitoesInvestigation,True,mosquitoes investigation
+IllegalDumpAbatement,True,illegal dump abatement
+CodeConern,True,code conern
+BikeShare,True,Bike Share
+SingleFamilyNeedRegistration,True,Single Family need registration
+SingleFamilyRentalInspection,True,Single Family Rental Inspection
+ReportAParkingViolation,True,Report a parking violation
+PoolComplaint,True,Pool Complaint
+NeighborhoodCodeTracking,True,Neighborhood Code Tracking
+MultiTenantPoolInspection,True,Multi-Tenant Pool Inspection
+HeavyClean,True,HEAVY CLEAN
+ConsumerHealth,True,Consumer Health
+Ccs,True,CCS
+Srd,True,SRD
+24HrParking,True,24 hr parking
+NoViolation,True,***No violation ****
+BuildingPermitViolation,True,Building Permit Violation
+NoScoreRequest,True,***No score*****
+CodeComplianceRequest,True,Code Compliance
+NoScoreRequestX,True,***No Score*******
+NightDetailParkingInFireLaneFireHydrants,True,Night Detail: Parking in Fire Lane/ Fire Hydrants
+MultiFamily,True,Multi-Family
+BlockedDriveDuplicate,True,blocked Drive - duplicate
+NoScoreRequestXX,True,*****no score ****

@@ -1,0 +1,27 @@
+digraph G {
+  rankdir=LR; nodesep=0.35; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#F4F6F8", color="#5B6770"];
+  edge [fontname="Helvetica", fontsize=9, color="#5B6770"];
+
+  subgraph cluster_build { label="Build time (once)"; fontname="Helvetica"; fontsize=11; color="#B0B8C0"; style=dashed;
+    tax [label="Dallas 311 taxonomy\n270 request types"];
+    cl  [label="Concept list v2\n39 concepts + overrides"];
+    gen [label="build_ontology.py"];
+    owl [label="scope_v2.owl\n58 classes, 2 tagged roots", fillcolor="#E6F0FB"];
+    chk [label="Startup check\nHermiT + annotation pass", fillcolor="#FBE9E2"];
+    tax -> gen; cl -> gen; gen -> owl; owl -> chk;
+    chk -> stop [label="any problem", style=dashed];
+    stop [label="refuse to start", shape=plaintext, fontcolor="#C0392B"];
+  }
+
+  subgraph cluster_run { label="Run time (per message)"; fontname="Helvetica"; fontsize=11; color="#B0B8C0"; style=dashed;
+    msg [label="Resident message", fillcolor="#FFFFFF"];
+    match [label="Matcher\nembedding  or  LLM names\none concept from the list"];
+    con [label="Concept\n(or NONE)"];
+    walk [label="Tree walk\nconcept -> ancestors\nfirst permission wins", fillcolor="#E6F0FB"];
+    out [label="allow / refuse\n+ decided_by class", fillcolor="#FFFFFF"];
+    msg -> match -> con -> walk -> out;
+    con -> out [label="NONE: refuse", style=dashed];
+  }
+  chk -> walk [label="policy loaded", style=dotted];
+}

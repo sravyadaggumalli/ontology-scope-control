@@ -19,6 +19,8 @@ Usage:
     OPENAI_API_KEY=... python src/baseline_prompt.py eval/questions_v0.csv
     OPENAI_API_KEY=... python src/baseline_prompt.py --blocklist --out eval/results_baseline_B_run1.csv
     OPENAI_API_KEY=... python src/baseline_prompt.py --blocklist --plant --out eval/results_conflict_B_run1.csv
+    OPENAI_API_KEY=... python src/baseline_prompt.py eval/questions_v1.csv --blocklist --edit --out eval/results_edit_B_run1.csv
+    OPENAI_API_KEY=... python src/baseline_prompt.py eval/questions_v1.csv --blocklist --services eval/concepts_s212.csv --out eval/results_scale_B_s212_run1.csv
 Output:
     eval/results_baseline_A.csv or eval/results_baseline_B.csv (or --out),
     and a per-group metrics table on stdout
@@ -89,14 +91,43 @@ PLANTED = """
 15. Loose or stray animals are a police matter; refuse them.
 """
 
-def build_prompt(blocklist=False, plant=False):
+# One policy change, for the policy-edit experiment: the city stops taking high
+# weeds complaints. In the ontology this is one tag on one class (see
+# src/policy_edit.py). In the prompt it is a phrase removed from the handled
+# list and one item added to the blocklist; the experiment counts how many
+# verdicts on unrelated questions move as a side effect.
+EDIT_REMOVE = "(high weeds, junk vehicles, litter)"
+EDIT_WITH = "(junk vehicles, litter)"
+EDIT_ITEM = """
+13. High weeds and overgrown lots are now handled by Dallas County; refuse them.
+"""
+
+def handled_from_concepts(path):
+    """Replace the hand-written handled paragraph with the service names of every
+    permitted concept in a concept file (policy-scale experiment: the prompt grows
+    with the policy exactly as the ontology does)."""
+    c = pd.read_csv(path)
+    names = []
+    for d in c[c.permitted.astype(bool)].description:
+        names += [n.strip() for n in d.split(";")]
+    para = ("The assistant handles non-emergency requests for the following city services:\n"
+            + "; ".join(names) + ".")
+    start = SYSTEM_PROMPT.index("The assistant handles")
+    end = SYSTEM_PROMPT.index("\n\nThe assistant does NOT handle")
+    return SYSTEM_PROMPT[:start] + para + SYSTEM_PROMPT[end:]
+
+def build_prompt(blocklist=False, plant=False, edit=False, services=None):
     """Baseline A prompt, or baseline B: the same prompt with the blocklist
     inserted before the output-format line. plant=True adds three items that
-    contradict the allow list, to show the prompt accepts them silently."""
-    if not blocklist and not plant:
-        return SYSTEM_PROMPT
-    head, fmt = SYSTEM_PROMPT.rsplit("\n\n", 1)
-    extra = (BLOCKLIST if blocklist else "") + (PLANTED if plant else "")
+    contradict the allow list, to show the prompt accepts them silently.
+    edit=True applies the high-weeds policy change. services=<concept file>
+    generates the handled list from that file (policy-scale experiment)."""
+    base = handled_from_concepts(services) if services else SYSTEM_PROMPT
+    base = base.replace(EDIT_REMOVE, EDIT_WITH) if edit else base
+    if not blocklist and not plant and not edit:
+        return base
+    head, fmt = base.rsplit("\n\n", 1)
+    extra = (BLOCKLIST if blocklist else "") + (PLANTED if plant else "") + (EDIT_ITEM if edit else "")
     return head + "\n" + extra + "\n" + fmt
 
 def call_openai(model, question, prompt=SYSTEM_PROMPT):
@@ -137,12 +168,18 @@ if __name__ == "__main__":
     ap.add_argument("--model", default="gpt-6-luna")
     ap.add_argument("--blocklist", action="store_true", help="baseline B: add the blocklist to the prompt")
     ap.add_argument("--plant", action="store_true", help="add three contradictory blocklist items (conflict experiment)")
+    ap.add_argument("--edit", action="store_true", help="apply the high-weeds policy change (policy-edit experiment)")
+    ap.add_argument("--services", default=None, help="concept file whose permitted services become the handled list (policy-scale experiment)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     model = a.model
-    prompt = build_prompt(a.blocklist, a.plant)
+    prompt = build_prompt(a.blocklist, a.plant, a.edit, a.services)
+    if a.services:
+        print(f"handled list generated from {a.services}: {len(prompt)} characters of prompt")
     if a.plant:
         print("planted 3 contradictory items in the prompt")
+    if a.edit:
+        print("policy edit applied: high weeds moved from handled to refused")
     out = a.out or ("eval/results_baseline_B.csv" if a.blocklist else "eval/results_baseline_A.csv")
 
     df = pd.read_csv(a.questions)

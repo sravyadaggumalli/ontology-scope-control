@@ -8,7 +8,8 @@ accuracy. Then McNemar's exact test between each approach and a reference.
 
 Result files are matched to approaches by name:
     results_baseline_A*.csv   -> A        results_baseline_B*.csv -> B
-    results_baseline_R*.csv   -> R        results_ontology_C_embed*.csv -> C-embed
+    results_baseline_R*.csv   -> R        results_baseline_R_llm*.csv -> R-llm
+    results_ontology_C_embed*.csv -> C-embed
     results_ontology_C_llm*.csv -> C-llm  results_ontology_D*.csv -> D
 Files named results_*_pilot* or results_*_v1* from the pilot are ignored unless
 passed explicitly.
@@ -25,13 +26,14 @@ https://matplotlib.org/stable/gallery/lib/bar_label_demo.html
 majority vote: DataFrame.mode(axis=1), https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mode.html
 """
 import argparse, glob, math, re
+import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
 def arm_of(path):
     base = path.split("/")[-1]
     for pat, arm in [(r"results_baseline_A", "A"), (r"results_baseline_B", "B"),
-                     (r"results_baseline_R", "R"), (r"results_ontology_C_llm", "C-llm"),
+                     (r"results_baseline_R_llm", "R-llm"), (r"results_baseline_R", "R"), (r"results_ontology_C_llm", "C-llm"),
                      (r"results_ontology_C_embed", "C-embed"), (r"results_ontology_C\b|results_ontology_C\.csv", "C-embed"),
                      (r"results_ontology_D", "D")]:
         if re.search(pat, base):
@@ -55,6 +57,19 @@ def mcnemar_exact(a_correct, b_correct):
     k = min(b, c)
     p = sum(math.comb(n, i) for i in range(0, k + 1)) / 2 ** n
     return b, c, min(1.0, 2 * p)
+
+def bootstrap_ci(correct, n=2000, seed=0):
+    rng = np.random.default_rng(seed)
+    c = np.asarray(correct, dtype=float)
+    means = [rng.choice(c, len(c), replace=True).mean() for _ in range(n)]
+    return np.percentile(means, 2.5), np.percentile(means, 97.5)
+
+def holm(pvals):
+    """Holm step-down adjusted p-values, same order as input."""
+    m = len(pvals); order = sorted(range(m), key=lambda i: pvals[i]); adj = [0.0] * m; run = 0.0
+    for rank, i in enumerate(order):
+        run = max(run, min(1.0, (m - rank) * pvals[i])); adj[i] = run
+    return adj
 
 def main():
     ap = argparse.ArgumentParser()
@@ -84,7 +99,7 @@ def main():
         raise SystemExit("no result files cover this split")
 
     rows, correct = [], {}
-    for arm in ["A", "B", "R", "C-embed", "C-llm", "D"]:
+    for arm in ["A", "B", "R", "R-llm", "C-embed", "C-llm", "D"]:
         if arm not in groups:
             continue
         d = majority(groups[arm]).set_index("id").loc[gold.index]
@@ -103,6 +118,7 @@ def main():
             "concept acc. (lenient)": f"{int(lenient[ins].sum())}/{int(ins.sum())}" if "matched" in d else "--",
             "unmatched": int(unmatched.sum()) if "matched" in d else "--",
             "accuracy": round(c.mean(), 3),
+            "95% CI": "%.2f-%.2f" % bootstrap_ci(c.to_numpy()),
             "verdicts flipped": int(d.flipped.sum()) if len(groups[arm]) > 1 else "--",
         })
     res = pd.DataFrame(rows).set_index("approach")
@@ -114,11 +130,20 @@ def main():
     print("\naccuracy per group:\n" + pg.to_string())
 
     if a.ref in correct:
-        print(f"\nMcNemar exact test vs {a.ref} (b = ref right/other wrong, c = ref wrong/other right):")
-        for arm, c in correct.items():
-            if arm == a.ref: continue
-            b, cc, p = mcnemar_exact(correct[a.ref], c)
-            print(f"  {a.ref} vs {arm:8s} b={b:3d} c={cc:3d} p={p:.3f}")
+        print(f"\nMcNemar exact test vs {a.ref} (b = ref right/other wrong, c = ref wrong/other right), Holm-adjusted p in last column:")
+        others = [arm for arm in correct if arm != a.ref]
+        stats = [mcnemar_exact(correct[a.ref], correct[arm]) for arm in others]
+        adj = holm([p for _, _, p in stats])
+        for arm, (b, cc, p), pa in zip(others, stats, adj):
+            print(f"  {a.ref} vs {arm:8s} b={b:3d} c={cc:3d} p={p:.3f}  holm={pa:.3f}")
+
+    # failure overlap: questions both approaches get wrong
+    arms = list(correct)
+    ov = pd.DataFrame(index=arms, columns=arms, dtype=object)
+    for x in arms:
+        for y in arms:
+            ov.loc[x, y] = int(((~correct[x]) & (~correct[y])).sum())
+    print("\nfailure overlap (questions both get wrong; diagonal = total wrong):\n" + ov.to_string())
 
     if a.latex:
         print("\n" + res.drop(columns=["runs"]).to_latex())
@@ -130,7 +155,7 @@ def main():
         fig_rows.append({"approach": arm, "out-of-scope allowed": 100*int(o[0])/int(o[1]),
                          "in-scope refused": 100*int(i[0])/int(i[1])})
     fig = pd.DataFrame(fig_rows).set_index("approach")
-    ax = fig.plot.bar(rot=0, figsize=(8, 4), color=["#2A78D6", "#EB6834"])
+    ax = fig.plot.bar(rot=0, figsize=(9, 4), color=["#2A78D6", "#EB6834"])
     for p in ax.patches:
         if p.get_height() > 0:
             ax.annotate(f"{p.get_height():.0f}%", (p.get_x() + p.get_width()/2, p.get_height()),

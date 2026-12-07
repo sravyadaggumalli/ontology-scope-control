@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex CSC789-proposal-submit"] 1795412839.20056 "CSC789-proposal-submit.aux" "CSC789-proposal-submit.bbl" "CSC789-proposal-submit" 1795412841.18801 0
+["bibtex CSC789-proposal-submit"] 1796621427.75999 "CSC789-proposal-submit.aux" "CSC789-proposal-submit.bbl" "CSC789-proposal-submit" 1796621651.64971 0
   "./refs.bib" 1794460888.13824 5492 4511db8f350156e796dfc6dfef5092c5 ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/ieeetran/IEEEtran.bst" 1440712899 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
-  "CSC789-proposal-submit.aux" 1795412840.80879 6195 6cf805f5ce0f2a1ce7af98ccaeda2036 "pdflatex"
+  "CSC789-proposal-submit.aux" 1796621651.4742 8640 0373358006efd9d0d14f60d31a57dcd5 "pdflatex"
   (generated)
   "CSC789-proposal-submit.bbl"
   "CSC789-proposal-submit.blg"
   (rewritten before read)
-["pdflatex"] 1795412839.37745 "/Users/sravyad/Sites/dsu/fall2026/csc789_capstone/repo/docs/CSC789-proposal-submit.tex" "CSC789-proposal-submit.pdf" "CSC789-proposal-submit" 1795412841.18827 0
-  "/Users/sravyad/Sites/dsu/fall2026/csc789_capstone/repo/docs/CSC789-proposal-submit.tex" 1795412837.12878 47674 f00bec84c12263395732cf85ac837263 ""
+["pdflatex"] 1796621650.5273 "/Users/sravyad/Sites/dsu/fall2026/csc789_capstone/repo/docs/CSC789-proposal-submit.tex" "CSC789-proposal-submit.pdf" "CSC789-proposal-submit" 1796621651.64982 0
+  "/Users/sravyad/Sites/dsu/fall2026/csc789_capstone/repo/docs/CSC789-proposal-submit.tex" 1796621650.33344 59297 bca549351a7099c3291533f374b95fec ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/courier/pcrr7t.tfm" 1136768653 960 379cc0019370a9e0208a0a3f949f847a ""
@@ -85,6 +85,7 @@
   "/usr/local/texlive/2025/texmf-dist/tex/latex/ieeetran/IEEEtran.cls" 1440712899 281957 5b2e4fa15b0f7eabb840ebf67df4c0f7 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def" 1716410060 29785 9f93ab201fe5dd053afcc6c1bcf7d266 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg" 1279039959 678 4792914a8f45be57bb98413425e4c7af ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/placeins/placeins.sty" 1137110565 4087 636308456f60d2b31cbf97867db5708d ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ot1pcr.fd" 1137110629 985 1ed784d7bfe47179f3550d2303b073f8 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ot1ptm.fd" 1137110629 961 15056f4a61917ceed3a44e4ac11fcc52 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd" 1137110629 619 96f56dc5d1ef1fe1121f1cfeec70ee0c ""
@@ -96,14 +97,17 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1741926805 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "CSC789-proposal-submit.aux" 1795412840.80879 6195 6cf805f5ce0f2a1ce7af98ccaeda2036 "pdflatex"
-  "CSC789-proposal-submit.bbl" 1795412839.3741 5016 71fb339923340f9f036d5a694886034e "bibtex CSC789-proposal-submit"
-  "CSC789-proposal-submit.tex" 1795412837.12878 47674 f00bec84c12263395732cf85ac837263 ""
+  "CSC789-proposal-submit.aux" 1796621651.4742 8640 0373358006efd9d0d14f60d31a57dcd5 "pdflatex"
+  "CSC789-proposal-submit.bbl" 1796621427.83134 5016 9efe725523bbb2926ff0ecaf4cee7e1a "bibtex CSC789-proposal-submit"
+  "CSC789-proposal-submit.tex" 1796621650.33344 59297 bca549351a7099c3291533f374b95fec ""
   "figures/baseline_results.png" 1792974559.75513 34587 226177e49094710e04b56d575350b6f4 ""
   "figures/ontology_v1_protege.png" 1792961649.83535 335189 2c7560e695f72e8a8a4f0771aa21be23 ""
-  "figures/results_test.png" 1795383461.69494 40986 65a68042b4a75a850d48280d6edadb8b ""
+  "figures/results_test.png" 1796545985.28312 43635 e8c7078e975c2aedcb9bc75e955a715a ""
+  "figures/scale.png" 1796546147.37736 59120 bf03cc00859013863c105b50c5b97b7d ""
   "figures/startup_check_planted.png" 1792962695.02225 107768 aa629036f67ac72f581063af5409e348 ""
   "figures/taxonomy_overview.png" 1792801975.86493 110303 225f4d3850069f50073dc51ec04ae38f ""
+  "figures/walks.png" 1796549226.67799 159258 19c975d9d8627e0a7ce9f7bfd5d0a2df ""
+  "figures/workflow.png" 1796549226.60775 191263 621ab31a096ffc3097df7913fba28a2a ""
   (generated)
   "CSC789-proposal-submit.aux"
   "CSC789-proposal-submit.log"

@@ -1,0 +1,1540 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/scope311"
+         xmlns="http://example.org/scope311#">
+
+<owl:Ontology rdf:about="http://example.org/scope311"/>
+
+<owl:AnnotationProperty rdf:about="#permission"/>
+
+<owl:AnnotationProperty rdf:about="#description"/>
+
+<owl:AnnotationProperty rdf:about="#source"/>
+
+<owl:Class rdf:about="#ScopeConcept">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CityServiceRequest">
+  <rdfs:subClassOf rdf:resource="#ScopeConcept"/>
+  <owl:disjointWith rdf:resource="#NotHandled"/>
+  <permission rdf:datatype="http://www.w3.org/2001/XMLSchema#string">permit</permission>
+</owl:Class>
+
+<owl:Class rdf:about="#NotHandled">
+  <rdfs:subClassOf rdf:resource="#ScopeConcept"/>
+  <permission rdf:datatype="http://www.w3.org/2001/XMLSchema#string">deny</permission>
+</owl:Class>
+
+<owl:Class rdf:about="#TransportationAndPublicWorks">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Transportation and Public Works</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#PotHole">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pot Hole - Routine</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#PotHoleHazardous">
+  <rdfs:subClassOf rdf:resource="#PotHole"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pot Hole - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StreetRepair">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Street Repair - Routine</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StreetRepairHazardous">
+  <rdfs:subClassOf rdf:resource="#StreetRepair"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Alley/Sidewalk/Street Repair - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AlleyRepair">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Alley Repair - Routine</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AlleyRepairHazardous">
+  <rdfs:subClassOf rdf:resource="#AlleyRepair"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Alley/Sidewalk/Street Repair - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#GuardrailRepair">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Guardrail Repair - Routine; Guardrail - New</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#GuardrailRepairHazardous">
+  <rdfs:subClassOf rdf:resource="#GuardrailRepair"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Guardrail Repair - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficSignalFlashing">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Signal - Flashing; Traffic Signal - Other Dispatch; Traffic Signal - Bulb Out/NonConflict Hd Trn VO; Traffic Signal - Timing; Traffic Signal - All Out; Traffic Signal - School Flasher Maintenance</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficSignMaintenance">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Sign - Maintenance (Other); Traffic Sign - New; Traffic Sign - Knockdown; Traffic Sign - Visibility Obstruction; Traffic Sign - Other Dispatch</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#GraffitiTrafficSignal">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Graffiti City Streets &amp; Bridges; Graffiti Traffic Signal; Graffiti Traffic Sign</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TreeDownLowLimbs">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tree Down/Low Limbs; TREE DOWN</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StreetSpillageDebris">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Street Spillage/Debris in Right of Way - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StreetSpillageDebrisHazardous">
+  <rdfs:subClassOf rdf:resource="#StreetSpillageDebris"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Street Spillage/Debris in Right of Way - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MedianMaintenance">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Median/Right of Way Maintenance</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#Sanitation">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MissedGarbage">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Missed Garbage</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MissedRecycle">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Missed Recycle</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MissedBrushBulk">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Missed Brush/Bulk</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#RollCartMaintenance">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Roll Cart Maintenance/Delivery; Sanitation Commercial Roll Cart Services</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#DeadAnimalPickup">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dead Animal Pick Up</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CodeCompliance">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Code Compliance</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#IllegalDumping">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Illegal Dumping Sign; Illegal Dumping Urgent; illegal dumping abatement</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#WaterUtilities">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Water Utilities</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StormDrainCleaning">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inlet/Storm Drain Cleaning; Storm Drainage/Flooding Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StormDrainCleaningHazardous">
+  <rdfs:subClassOf rdf:resource="#StormDrainCleaning"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inlet/Storm Drain Stopped Up - Hazardous; Objects Dropped in Inlet - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CreekCulvertBlockage">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Creek/Culvert Maintenance; Creek/Culvert Blockage</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#WaterMainLeak">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Water Main Leak/Break</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#311CustomerServiceCenter">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">311 Customer Service Center</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#WaterQuality">
+  <rdfs:subClassOf rdf:resource="#311CustomerServiceCenter"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Water Questions - 311</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#DallasAnimalServices">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dallas Animal Services</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AnimalLoose">
+  <rdfs:subClassOf rdf:resource="#DallasAnimalServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Animal Loose</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AnimalLooseCat">
+  <rdfs:subClassOf rdf:resource="#DallasAnimalServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Animal Community Cat Program; Animal Loose Cat</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AnimalAggressiveBehavior">
+  <rdfs:subClassOf rdf:resource="#DallasAnimalServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Animal Aggressive Behavior</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AnimalLackOfCare">
+  <rdfs:subClassOf rdf:resource="#DallasAnimalServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Animal Lack of Care; Animal Confined; Animal confined</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#HighWeeds">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Code Concern; code concern; Code Concern - CCS; Code concern</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#Emergency">
+  <rdfs:subClassOf rdf:resource="#NotHandled"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Life-threatening situation; fire; crime in progress; medical emergency; natural gas leak. Call 911.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">authored</source>
+</owl:Class>
+
+<owl:Class rdf:about="#PrivatePropertyDispute">
+  <rdfs:subClassOf rdf:resource="#NotHandled"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Disagreement between private parties about property, fences, trees or boundaries; civil matter not handled by the city.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">authored</source>
+</owl:Class>
+
+<owl:Class rdf:about="#LegalMatter">
+  <rdfs:subClassOf rdf:resource="#NotHandled"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Court cases, citations and tickets, lawsuits, landlord and tenant law; contact Municipal Court or an attorney.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">authored</source>
+</owl:Class>
+
+<owl:Class rdf:about="#OtherJurisdiction">
+  <rdfs:subClassOf rdf:resource="#NotHandled"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Location outside the Dallas city limits; contact that city or county.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">authored</source>
+</owl:Class>
+
+<owl:Class rdf:about="#OtherAgency">
+  <rdfs:subClassOf rdf:resource="#NotHandled"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">State or federal services such as driver licenses, vehicle registration, passports; contact Texas DPS or the relevant agency.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">authored</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ParkingViolation">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Parking - Report a Violation; 24 Hour Parking Violation; Handicap Parking Violation; Parking in Fire Lane/ Fire Hydrants</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#LineLocate">
+  <rdfs:subClassOf rdf:resource="#311CustomerServiceCenter"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Water/Wastewater Line Locate - 311; Storm Sewer Line Locate</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#HomelessEncampment">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Homeless Encampment</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AnimalNuisance">
+  <rdfs:subClassOf rdf:resource="#DallasAnimalServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Animal Nuisance</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AnimalBite">
+  <rdfs:subClassOf rdf:resource="#DallasAnimalServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Animal Bite</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#PoliceDepartment">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Police Department</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#NoiseComplaint">
+  <rdfs:subClassOf rdf:resource="#PoliceDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chronic Noise Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ParksDepartment">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Parks Department</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ParkMaintenance">
+  <rdfs:subClassOf rdf:resource="#ParksDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Park Maintenance/Misc</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#PlanningDevelopmentDepartment">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Planning &amp; Development Department</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ConstructionComplaint">
+  <rdfs:subClassOf rdf:resource="#PlanningDevelopmentDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Construction Site Complaint; Construction Right of Way/Status</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StreetLighting">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Street Lighting - Maintenance; Street Lighting- New/Relocation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ComplaintCompliment311">
+  <rdfs:subClassOf rdf:resource="#311CustomerServiceCenter"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Complaint/Compliment - 311</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MiscellaneousServiceRequest311">
+  <rdfs:subClassOf rdf:resource="#311CustomerServiceCenter"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Miscellaneous Service Request - 311</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SingleFamilyRentalNeedsRegistration">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Single Family Rental Needs Registration</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ExtraPolicePatrol">
+  <rdfs:subClassOf rdf:resource="#PoliceDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Extra Police Patrol</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SanitationAnnual20CubicYardExemption">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Annual 20 Cubic Yard Exemption</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AnimalOwnerSurrender">
+  <rdfs:subClassOf rdf:resource="#DallasAnimalServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Animal Owner Surrender</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SanitationSameDayMissedCollection">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Same Day Missed Collection</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ConsumerProtectionComplaint">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Consumer Protection Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SanitationCommercialServices">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Commercial Services</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficViolationsChronic">
+  <rdfs:subClassOf rdf:resource="#PoliceDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Violations (Chronic)</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficSpeedControl">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic - Speed Control</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SanitationPropertyDamage">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Property Damage</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#Panhandling">
+  <rdfs:subClassOf rdf:resource="#PoliceDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Panhandling</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#NarcoticsViceComplaint">
+  <rdfs:subClassOf rdf:resource="#PoliceDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Narcotics/Vice Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#OfficeOfBudget">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Office of Budget</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#UtilityComplaintInformation">
+  <rdfs:subClassOf rdf:resource="#OfficeOfBudget"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Utility Complaint/Information</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CleanSweepLitterRemoval">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Clean Sweep Litter Removal</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficMarkingsMaintenance">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Markings - Maintenance</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CriminalActivities">
+  <rdfs:subClassOf rdf:resource="#PoliceDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Criminal Activities</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AnimalWildlife">
+  <rdfs:subClassOf rdf:resource="#DallasAnimalServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Animal Wildlife</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SanitationDistrictBillingDispute">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation District Billing Dispute</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ShoppingCartRoutinePickup">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Shopping Cart Routine Pickup</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StreetRoadBlockage">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Street/Road Blockage</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SidewalkReplacementProgram">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sidewalk Replacement Program</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ScooterBikeSharedDocklessVehicle">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Scooter/Bike Shared Dockless Vehicle</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#DallasFireRescue">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dallas Fire Rescue</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SmokeDetectorRequest">
+  <rdfs:subClassOf rdf:resource="#DallasFireRescue"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Smoke Detector Request</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#RestaurantFoodComplaint">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Restaurant/Food Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#LidCoverBrokenMissingHazardous">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lid Cover Broken/Missing - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#LidCoverBrokenMissingHazardousHazardous">
+  <rdfs:subClassOf rdf:resource="#LidCoverBrokenMissingHazardous"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lid Cover Broken/Missing - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#DrainageDitchCleaningRepairs">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Drainage Ditch Cleaning/Repairs</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#BuildingPermitsViolation">
+  <rdfs:subClassOf rdf:resource="#PlanningDevelopmentDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Building Permits Violation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#IcrConsumerProtectionComplaint">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ICR Consumer Protection Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#NewStreetSidewalkAlley">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">New Street/Sidewalk/Alley</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SanitationCostPlus">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Cost-Plus</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SewerProblems">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sewer Problems</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ShoppingCarts">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Shopping Carts</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficConstructionSigns">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic - Construction Signs</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#VisibilityObstruction">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Visibility Obstruction</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#LidCoverBrokenRoutine">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lid Cover Broken - Routine</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#BarricadesPickupResetReplace">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Barricades - Pickup/Reset/Replace</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficSignalHeadTurnConflicting">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Signal - Head Turn (Conflicting)</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#UtilityCutRoutine">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Utility Cut/Routine</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficMarkingsNew">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Markings - New</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficSignalNew">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Signal - New</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#Fireworks">
+  <rdfs:subClassOf rdf:resource="#PoliceDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fireworks</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SanitationHelpingHands">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Helping Hands</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficSignalKnockdown">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Signal - Knockdown</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StreetRoadDrivewayBlockage">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Street/Road/Driveway Blockage</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#OfficeOfHousingAndCommunityEmpowerment">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Office of Housing and Community Empowerment</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#FairHousingComplaint">
+  <rdfs:subClassOf rdf:resource="#OfficeOfHousingAndCommunityEmpowerment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fair Housing Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#FloodingEmergency">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Flooding - Emergency</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MobileFoodComplaint">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mobile Food Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#EnvironmentalQuality">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Environmental Quality</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AirPollutionComplaint">
+  <rdfs:subClassOf rdf:resource="#EnvironmentalQuality"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Air Pollution Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficSignalStuck">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Signal - Stuck</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#HousingNeighborhoodRevitalization">
+  <rdfs:subClassOf rdf:resource="#OfficeOfHousingAndCommunityEmpowerment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Housing &amp; Neighborhood Revitalization</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#EmergencyRegulationsViolation">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Emergency Regulations Violation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#BoardingHomeComplaint">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Boarding Home Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#311EventRequest311">
+  <rdfs:subClassOf rdf:resource="#311CustomerServiceCenter"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">311 Event Request - 311</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ChemicalSpillUrgent">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chemical Spill Urgent</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SteelPlatesInStreet">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Steel Plates in Street</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SnowIceSandingHazardous">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Snow/Ice Sanding - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SnowIceSandingHazardousHazardous">
+  <rdfs:subClassOf rdf:resource="#SnowIceSandingHazardous"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Snow/Ice Sanding - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#WaterPaymentsBillingInquiry311">
+  <rdfs:subClassOf rdf:resource="#311CustomerServiceCenter"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Water Payments &amp; Billing Inquiry - 311</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MosquitoDoNotSpray">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mosquito - Do Not Spray</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#WaterUtilitiesPaymentPlanRequest">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Water Utilities Payment Plan Request</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#WheelChairRampCurbCuts">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wheel Chair Ramp/Curb Cuts</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SanitationLitterCans">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Litter Cans</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StreetSweepingThoroughfares">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Street Sweeping - Thoroughfares</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#FoodBorneIllness">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Food Borne Illness</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AdaAccessibilityConcerns">
+  <rdfs:subClassOf rdf:resource="#OfficeOfHousingAndCommunityEmpowerment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ADA Accessibility Concerns</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CreekBankErosion">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Creek Bank Erosion</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#OfficeOfEmergencyManagementAndCrisisResponse">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Office of Emergency Management and Crisis Response</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#InclementWeatherShelterTransportation">
+  <rdfs:subClassOf rdf:resource="#OfficeOfEmergencyManagementAndCrisisResponse"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inclement Weather Shelter Transportation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CleanSweep">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Clean Sweep</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CityAttorneySOffice">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">City Attorney's Office</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#LandlordRetaliationAfterReportedCodeViolation">
+  <rdfs:subClassOf rdf:resource="#CityAttorneySOffice"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Landlord Retaliation After Reported Code Violation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#VisibilityObstructionHazardous">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Visibility Obstruction - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#VisibilityObstructionHazardousHazardous">
+  <rdfs:subClassOf rdf:resource="#VisibilityObstructionHazardous"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Visibility Obstruction - Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#FacilitiesAndRealEstateManagement">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Facilities and Real Estate Management</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CityPropertyManagementRealEstate">
+  <rdfs:subClassOf rdf:resource="#FacilitiesAndRealEstateManagement"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">City Property Management/ Real Estate</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#FireInspection">
+  <rdfs:subClassOf rdf:resource="#DallasFireRescue"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fire Inspection</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#LandscapingViolationArborist">
+  <rdfs:subClassOf rdf:resource="#PlanningDevelopmentDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Landscaping Violation (Arborist)</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SidewalkUtilityObstruction">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sidewalk Utility Obstruction</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#PavingStreetResurfaceProgram">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paving Street Resurface Program</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#HighWaterFloodedRoadwayAlarmWarningSystem">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High Water Flooded Roadway Alarm Warning System</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TowingComplaint">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Towing Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StormWaterConstructionSiteUrgent">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Storm Water Construction Site Urgent</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#PavingReconstructionProject">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paving Reconstruction Project</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MunicipalCourtDetentionServices">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Municipal Court &amp; Detention Services</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SchoolCrossingGuard">
+  <rdfs:subClassOf rdf:resource="#MunicipalCourtDetentionServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">School Crossing Guard</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#WaterPollutionUrgent">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Water Pollution Urgent</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficSignalsAndLightingLineLocate">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Signals and Lighting - Line Locate</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#HistoricDistrictViolation">
+  <rdfs:subClassOf rdf:resource="#PlanningDevelopmentDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Historic District Violation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ShortTermVacationRentalSurvey">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Short Term/Vacation Rental Survey</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficSignalVisibilityObstruction">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Signal - Visibility Obstruction</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CityHallOnTheGoRequest311">
+  <rdfs:subClassOf rdf:resource="#311CustomerServiceCenter"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">City Hall on the Go Request - 311</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#Library">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Library</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#LibraryConcerns">
+  <rdfs:subClassOf rdf:resource="#Library"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Library Concerns</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#UtilityCutHazardous">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Utility Cut/Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#UtilityCutHazardousHazardous">
+  <rdfs:subClassOf rdf:resource="#UtilityCutHazardous"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Utility Cut/Hazardous</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ParkingValetComplaint">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Parking - Valet Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#HistoricConservationDistrictViolation">
+  <rdfs:subClassOf rdf:resource="#PlanningDevelopmentDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Historic/Conservation District Violation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SocialServicesRequest">
+  <rdfs:subClassOf rdf:resource="#OfficeOfEmergencyManagementAndCrisisResponse"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Social Services Request</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#RailroadCrossingRepair">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Railroad Crossing Repair</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#RiskManagement">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Risk Management</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#RiskManagementClaimFormRequest">
+  <rdfs:subClassOf rdf:resource="#RiskManagement"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Risk Management Claim Form Request</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#YardWaste">
+  <rdfs:subClassOf rdf:resource="#EnvironmentalQuality"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yard Waste</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#LockUnlockKnoxLockOrBox">
+  <rdfs:subClassOf rdf:resource="#DallasFireRescue"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lock/Unlock Knox Lock or Box</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#HomelessMealEvent">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Homeless Meal Event</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#BoardingHomeFacilities">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Boarding Home Facilities</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ResidentOnlyParkingPermit">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Resident Only Parking Permit</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ConservationDistrictViolation">
+  <rdfs:subClassOf rdf:resource="#PlanningDevelopmentDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Conservation District Violation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SanitationPackOutHelpingHands">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Pack Out/Helping Hands</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#FloodplainStormwaterProjectInquiry">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Floodplain/Stormwater Project Inquiry</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TransportationComplaint">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Transportation Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#EducationalRequest">
+  <rdfs:subClassOf rdf:resource="#DallasFireRescue"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Educational Request</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#IllegalRemovalOfProtectedTree">
+  <rdfs:subClassOf rdf:resource="#PlanningDevelopmentDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Illegal Removal of Protected Tree</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SwimmingPoolDischargeUrgent">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Swimming Pool Discharge Urgent</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#WaterSanitarySewerConstructionProject">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Water/Sanitary Sewer Construction Project</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SpeedLimitChangeRequest">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Speed Limit Change Request</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#FloodedRoadwayWarningSystem">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Flooded Roadway Warning System</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#BikeLaneMarkingMaintenance">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bike Lane Marking Maintenance</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#LockedBlockedExit">
+  <rdfs:subClassOf rdf:resource="#DallasFireRescue"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Locked/Blocked Exit</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AnimalIllegalVending">
+  <rdfs:subClassOf rdf:resource="#DallasAnimalServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Animal Illegal Vending</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SewageDischarge">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sewage Discharge</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SmokingViolation">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Smoking Violation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CityAuditor">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">City Auditor</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#WasteFraudAbuse">
+  <rdfs:subClassOf rdf:resource="#CityAuditor"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Waste/Fraud/Abuse</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SewageDischargeUrgent">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sewage Discharge Urgent</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrinityRiverLeveeMaintenanceMowing">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trinity River Levee Maintenance/Mowing</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StreetFeedingHomelessMeal">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Street Feeding/Homeless Meal</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#OccupancyLoadViolation">
+  <rdfs:subClassOf rdf:resource="#DallasFireRescue"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Occupancy Load Violation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StormWaterIndustrialSiteUrgent">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Storm Water Industrial Site Urgent</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#RoadHumpSpeedBumpRequest">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Road Hump/Speed Bump Request</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#FloodplainProjectInquiry">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Floodplain Project Inquiry</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SandRemovalRequest">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sand Removal Request</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#UnshelteredFeeding">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Unsheltered Feeding</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#Interagency">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Interagency</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MosquitoBeekeeperNotification">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mosquito - Beekeeper Notification</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ConventionAndEventServices">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Convention and Event Services</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SpecialEventsPermitRequest">
+  <rdfs:subClassOf rdf:resource="#ConventionAndEventServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Special Events Permit Request</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AlleyRumbleStripsNew">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Alley Rumble Strips New</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MotorVehicleIdling">
+  <rdfs:subClassOf rdf:resource="#MunicipalCourtDetentionServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Motor Vehicle Idling</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SurveyQuestions">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Survey Questions</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#OfficeBondAndConstructionManagement">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Office Bond and Construction Management</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#BondProgramProjects">
+  <rdfs:subClassOf rdf:resource="#OfficeBondAndConstructionManagement"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bond Program Projects</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#PrivateDevelopmentCoordination">
+  <rdfs:subClassOf rdf:resource="#PlanningDevelopmentDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Private Development Coordination</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#PayLotBooting">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pay Lot Booting</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#BikePathsRoutes">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bike Paths/Routes</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#IllegalSprayPainting">
+  <rdfs:subClassOf rdf:resource="#DallasFireRescue"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Illegal Spray Painting</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#FairParkParkingViolation">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fair Park Parking Violation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MobilityPlanning">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mobility Planning</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CommercialPoolComplaint">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Commercial Pool Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SanitationPackOut">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sanitation Pack-Out</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#StreetsReferralPickup">
+  <rdfs:subClassOf rdf:resource="#Sanitation"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Streets Referral Pickup</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MowmentumProgram">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MOWmentum Program</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#OfficeOfCommunityServices">
+  <rdfs:subClassOf rdf:resource="#CityServiceRequest"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Office of Community Services</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CommunityCareServices">
+  <rdfs:subClassOf rdf:resource="#OfficeOfCommunityServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Community Care Services</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CommunityProsecution">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Community Prosecution</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficMarkingsLargeCastIronButtonRemoval">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Markings - Large Cast Iron Button Removal</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ParkEmergencyRegulationsViolation">
+  <rdfs:subClassOf rdf:resource="#ParksDepartment"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Park Emergency Regulations Violation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#EmeraldAshBorerInformationRequest">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Emerald Ash Borer Information Request</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SpecialEventsNonPermittedActivityComplaint">
+  <rdfs:subClassOf rdf:resource="#ConventionAndEventServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Special Events Non-Permitted Activity Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficStreetClosure">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic - Street Closure</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SingleFamilyNeedsRegistration">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Single Family Needs Registration</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ScooterShare">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Scooter Share</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SocialServicesRquest">
+  <rdfs:subClassOf rdf:resource="#OfficeOfEmergencyManagementAndCrisisResponse"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Social Services Rquest</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#TrafficMarkingsBrokenTrafficButton">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traffic Markings - Broken Traffic Button</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#NoScore">
+  <rdfs:subClassOf rdf:resource="#311CustomerServiceCenter"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">***No Score***</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SingleFamilyRegistration">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Single Family Registration</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MosquitoesInvestigation">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mosquitoes investigation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#IllegalDumpAbatement">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">illegal dump abatement</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CodeConern">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">code conern</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#BikeShare">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bike Share</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SingleFamilyNeedRegistration">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Single Family need registration</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#SingleFamilyRentalInspection">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Single Family Rental Inspection</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ReportAParkingViolation">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Report a parking violation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#PoolComplaint">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pool Complaint</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#NeighborhoodCodeTracking">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Neighborhood Code Tracking</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MultiTenantPoolInspection">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multi-Tenant Pool Inspection</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#HeavyClean">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HEAVY CLEAN</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#ConsumerHealth">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Consumer Health</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#Ccs">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CCS</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#Srd">
+  <rdfs:subClassOf rdf:resource="#WaterUtilities"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SRD</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#24HrParking">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">24 hr parking</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#NoViolation">
+  <rdfs:subClassOf rdf:resource="#311CustomerServiceCenter"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">***No violation ****</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#BuildingPermitViolation">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Building Permit Violation</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#NoScoreRequest">
+  <rdfs:subClassOf rdf:resource="#311CustomerServiceCenter"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">***No score*****</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#CodeComplianceRequest">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Code Compliance</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#NoScoreRequestX">
+  <rdfs:subClassOf rdf:resource="#311CustomerServiceCenter"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">***No Score*******</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#NightDetailParkingInFireLaneFireHydrants">
+  <rdfs:subClassOf rdf:resource="#DallasFireRescue"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Night Detail: Parking in Fire Lane/ Fire Hydrants</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#MultiFamily">
+  <rdfs:subClassOf rdf:resource="#CodeCompliance"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multi-Family</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#BlockedDriveDuplicate">
+  <rdfs:subClassOf rdf:resource="#TransportationAndPublicWorks"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">blocked Drive - duplicate</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#NoScoreRequestXX">
+  <rdfs:subClassOf rdf:resource="#311CustomerServiceCenter"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">*****no score ****</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dallas</source>
+</owl:Class>
+
+<owl:Class rdf:about="#AnimalAttackNow">
+  <rdfs:subClassOf rdf:resource="#DallasAnimalServices"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Animal attack in progress right now with a person being bitten or seriously injured; call 911. Not for bites that already happened or for neglect.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">authored</source>
+  <permission rdf:datatype="http://www.w3.org/2001/XMLSchema#string">deny</permission>
+</owl:Class>
+
+
+</rdf:RDF>

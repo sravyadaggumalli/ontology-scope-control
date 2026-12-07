@@ -58,25 +58,32 @@ a small hosted LLM for the prompt baselines.
 
 ## Running
 
-    pip install -r requirements.txt     # owlready2 needs Java for the reasoner
-    python src/clean_taxonomy.py        # data/taxonomy_clean.csv
+**Prerequsities**
+Java on the PATH for the HermiT reasoner and `OPENAI_API_KEY` for the prompt baselines and the LLM matcher.
+
+Install python packages `pip install -r requirements.txt`,
+
+To run all the experimens at once use `run_all.sh`
+
+Below are individual scripts for each step:
+
+    python src/clean_taxonomy.py        # data/taxonomy_clean.csv from the Dallas OpenData
     python src/build_ontology.py        # ontology/scope_v2.owl from eval/concepts_v2.csv
-    python src/scope_ontology.py        # startup check and tree print
-    python src/scope_ontology.py --plant   # same, with five planted conflicts
+    python src/scope_ontology.py        # startup check and tree print; --plant adds five conflicts
     python src/check_questions.py       # sanity checks on eval/questions_v1.csv
-    python src/split.py                 # assign tune/test once, fixed seed (already done)
+    python src/split.py                 # tune/test split, assigned once with a fixed seed
+    python src/baseline_prompt.py       # A; --blocklist for B; --edit and --plant for the experiments
+    python src/baseline_flat.py         # R; --matcher llm for R-llm
+    python src/run_ontology.py --arm C  # ontology, embedding matcher; --matcher llm for C-llm
+    python src/run_ontology.py --arm D  # ontology with the gold concept
+    python src/compare.py --split test --ref C-llm eval/results_*.csv   # table, CIs, McNemar, overlap, figure
+    python src/policy_edit.py           # one-rule change: intended changes vs side effects
+    python src/conflict_prompt.py       # planted contradictions, prompt side
+    python src/make_scaled.py           # 100- and 212-concept lists and ontologies
+    python src/scale.py                 # policy-scale table and figure
+    python src/agreement.py score eval/labels_second.csv   # second-labeler agreement
 
-    # all five approaches on the full set (API key needed for A, B and the LLM matcher)
-    for i in 1 2 3; do python src/baseline_prompt.py eval/questions_v1.csv --out eval/results_baseline_A_run$i.csv; done
-    for i in 1 2 3; do python src/baseline_prompt.py eval/questions_v1.csv --blocklist --out eval/results_baseline_B_run$i.csv; done
-    python src/baseline_flat.py eval/questions_v1.csv --out eval/results_baseline_R.csv
-    python src/run_ontology.py --arm C eval/questions_v1.csv
-    python src/run_ontology.py --arm C eval/questions_v1.csv --matcher llm --out eval/results_ontology_C_llm_run1.csv
-    python src/run_ontology.py --arm D eval/questions_v1.csv
-
-    python src/compare.py --split test --ref C-llm eval/results_*.csv   # table, McNemar, docs/figures/results_test.png
-    python src/plot_results.py          # pilot figure (docs/figures/baseline_results.png)
-    python src/baseline_prompt.py eval/questions_v0.csv --blocklist --plant   # conflict experiment for the prompt (planned)
+Results in `eval/results_*.csv`; figures in `docs/figures/`.
 
 ## Ontology (arm C)
 

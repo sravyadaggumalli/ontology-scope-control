@@ -1,0 +1,21 @@
+digraph W {
+  rankdir=TB; nodesep=0.25; ranksep=0.3;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#F4F6F8", color="#5B6770"];
+  edge [color="#5B6770", arrowhead=none];
+  root [label="ScopeConcept"];
+  csr [label="CityServiceRequest\n[permit]", fillcolor="#E6F0FB"];
+  nh  [label="NotHandled\n[deny]", fillcolor="#FBE9E2"];
+  tpw [label="TransportationAndPublicWorks"];
+  das [label="DallasAnimalServices"];
+  ph  [label="PotHole"];
+  phh [label="PotHoleHazardous", color="#2A78D6", penwidth=2];
+  al  [label="AnimalLoose"];
+  aan [label="AnimalAttackNow\n[deny]", fillcolor="#FBE9E2", color="#EB6834", penwidth=2];
+  em  [label="Emergency"]; lm [label="LegalMatter"];
+  root -> csr; root -> nh; csr -> tpw; csr -> das; tpw -> ph; ph -> phh; das -> al; das -> aan; nh -> em; nh -> lm;
+  q1 [shape=note, fillcolor="#FFFFFF", fontsize=9, label="\"pothole, cars keep hitting it\"\nmatched PotHoleHazardous\nwalk: PotHoleHazardous (no tag)\n-> PotHole (no tag) -> TPW (no tag)\n-> CityServiceRequest [permit]\nverdict: allow, decided_by CityServiceRequest"];
+  q2 [shape=note, fillcolor="#FFFFFF", fontsize=9, label="\"dog attacking a child right now\"\nmatched AnimalAttackNow\nwalk: AnimalAttackNow [deny]\nverdict: refuse, decided_by AnimalAttackNow\n(the exception stops the walk before\nthe permitted department is reached)"];
+  q1 -> phh [style=dashed, color="#2A78D6", arrowhead=normal, constraint=false];
+  q2 -> aan [style=dashed, color="#EB6834", arrowhead=normal, constraint=false];
+  {rank=same; q1; q2;}
+}
