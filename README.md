@@ -1,4 +1,4 @@
-# Ontology-Based Scope Control for Conversational Agents
+# Ontology-Based Scope Control for Conversational Agents    [![DOI](https://zenodo.org/badge/github/1378005362.svg)](https://doi.org/10.5281/zenodo.24994323)
 
 CSC789 AI Capstone (Track A, Research), DSU, Fall 2026
 Student: Sravya Daggumalli
